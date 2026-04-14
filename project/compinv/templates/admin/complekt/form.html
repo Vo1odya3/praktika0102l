@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">{{ title }}</div>
+            <div class="card-body">
+                <form method="POST">{% csrf_token %}
+                    <div class="mb-3"><label class="form-label">Название комплекта *</label><input type="text" name="name" class="form-control" value="{{ komplekt.name|default:'' }}" required></div>
+                    <div class="mb-3"><label class="form-label">Кабинет *</label><select name="cabinet" class="form-select" required>
+                        <option value="">Выберите кабинет</option>
+                        {% for cab in cabinets %}<option value="{{ cab.id }}" {% if komplekt.cabinet_id == cab.id %}selected{% endif %}>{{ cab.name }}</option>{% endfor %}
+                    </select></div>
+                    <button type="submit" class="btn btn-success">Сохранить</button>
+                    <a href="{% url 'compinv:complekt_list' %}" class="btn btn-secondary ms-2">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

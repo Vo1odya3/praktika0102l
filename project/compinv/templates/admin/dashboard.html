@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Панель управления{% endblock %}
+{% block content %}
+<h2 class="mb-4">Панель управления</h2>
+<div class="row g-4">
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ roles_count }}</div><div class="stat-label">Роли</div><a href="{% url 'compinv:role_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ types_count }}</div><div class="stat-label">Типы техники</div><a href="{% url 'compinv:tehnika_type_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ manufacturers_count }}</div><div class="stat-label">Производители</div><a href="{% url 'compinv:manufacturer_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ statuses_count }}</div><div class="stat-label">Статусы</div><a href="{% url 'compinv:status_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ subdivisions_count }}</div><div class="stat-label">Подразделения</div><a href="{% url 'compinv:subdivision_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ cabinets_count }}</div><div class="stat-label">Кабинеты</div><a href="{% url 'compinv:cabinet_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ komplekts_count }}</div><div class="stat-label">Комплекты</div><a href="{% url 'compinv:complekt_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div class="stat-number">{{ sotrudniki_count }}</div><div class="stat-label">Сотрудники</div><a href="{% url 'compinv:sotrudnik_list' %}" class="btn btn-sm btn-outline-primary mt-2 w-100">Управление</a></div></div></div>
+</div>
+{% endblock %}

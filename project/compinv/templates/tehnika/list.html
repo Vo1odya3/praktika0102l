@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Список техники{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Техника</h2>
+    {% if user.sotrudnik.role.name == 'Админ' %}
+        <a href="{% url 'compinv:tehnika_create' %}" class="btn btn-primary">Добавить</a>
+    {% endif %}
+</div>
+
+<!-- Фильтры поиска -->
+<form method="GET" class="row g-3 mb-4 align-items-end">
+    <div class="col-md-4">
+        <label class="form-label">Поиск</label>
+        <input type="text" name="search" class="form-control" value="{{ search_query }}" placeholder="Инв. номер, модель...">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Тип</label>
+        <select name="type" class="form-select">
+            <option value="">Все</option>
+            {% for t in types %}
+                <option value="{{ t.id }}" {% if current_type == t.id|stringformat:"s" %}selected{% endif %}>{{ t.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Статус</label>
+        <select name="status" class="form-select">
+            <option value="">Все</option>
+            {% for s in statuses %}
+                <option value="{{ s.id }}" {% if current_status == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Кабинет</label>
+        <select name="cabinet" class="form-select">
+            <option value="">Все</option>
+            {% for c in cabinets %}
+                <option value="{{ c.id }}" {% if current_cabinet == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-secondary w-100">Найти</button>
+    </div>
+</form>
+
+<!-- Таблица -->
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Инв. номер</th>
+                        <th>Тип</th>
+                        <th>Модель</th>
+                        <th>Статус</th>
+                        <th>Кабинет</th>
+                        <th>Сотрудник</th>
+                        <th class="text-end">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in tehnika_list %}
+                    <tr>
+                        <td><a href="{% url 'compinv:tehnika_detail' item.pk %}" class="text-decoration-none fw-bold">{{ item.inventory_number }}</a></td>
+                        <td>{{ item.type.name }}</td>
+                        <td>{{ item.model_name }}</td>
+                        <td><span class="badge {% if item.status.is_active %}bg-success{% else %}bg-warning{% endif %}">{{ item.status.name }}</span></td>
+                        <td>{{ item.cabinet.name|default:"—" }}</td>
+                        <td>{{ item.sotrudnik.full_name|default:"—" }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'compinv:tehnika_detail' item.pk %}" class="btn btn-sm btn-info me-1">Просмотр</a>
+                            {% if user.sotrudnik.role.name == 'Админ' %}
+                                <a href="{% url 'compinv:tehnika_edit' item.pk %}" class="btn btn-sm btn-warning me-1">Редакт.️</a>
+                                <a href="{% url 'compinv:tehnika_delete' item.pk %}" class="btn btn-sm btn-danger">Удаление</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="text-center py-3 text-muted">Техника не найдена</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">{{ title }}</div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Название кабинета *</label>
+                        <input type="text" name="name" class="form-control" value="{{ cabinet.name|default:'' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Подразделение *</label>
+                        <select name="subdivision" class="form-select" required>
+                            <option value="">Выберите подразделение</option>
+                            {% for sub in subdivisions %}
+                            <option value="{{ sub.id }}" {% if cabinet.subdivision_id == sub.id %}selected{% endif %}>
+                                {{ sub.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-success">Сохранить</button>
+                        <a href="{% url 'compinv:cabinet_list' %}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Учёт техники{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold">
+                CompInv
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'compinv:tehnika_list' %}">Техника</a></li>
+                        {% if user.sotrudnik.role.name == 'Сотрудник' %}
+                            <li class="nav-item"><a class="nav-link" href="{% url 'compinv:request_create' %}">Заявка</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'compinv:request_list_employee' %}">Мои заявки</a></li>
+                        {% endif %}
+                        {% if user.sotrudnik.role.name == 'Менеджер' or user.sotrudnik.role.name == 'Админ' %}
+                            <li class="nav-item"><a class="nav-link" href="{% url 'compinv:request_list_manager' %}">Заявки</a></li>
+                        {% endif %}
+                        {% if user.sotrudnik.role.name == 'Админ' %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Управление</a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="{% url 'compinv:admin_dashboard' %}">Панель управления</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:role_list' %}">Роли</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:tehnika_type_list' %}">Типы техники</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:manufacturer_list' %}">Производители</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:status_list' %}">Статусы</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:subdivision_list' %}">Подразделения</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:cabinet_list' %}">Кабинеты</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:complekt_list' %}">Комплекты</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'compinv:sotrudnik_list' %}">Сотрудники</a></li>
+                                </ul>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item ms-3">
+                            <a class="btn btn-outline-light btn-sm" href="{% url 'compinv:logout' %}">Выйти</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="btn btn-outline-light" href="{% url 'compinv:login' %}">Войти</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer mt-auto py-3 text-center">
+        <div class="container text-white">Система учёта компьютерной техники</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

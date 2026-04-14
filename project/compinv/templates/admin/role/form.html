@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">{{ title }}</div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Название роли *</label>
+                        <input type="text" name="name" class="form-control" value="{{ role.name|default:'' }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Сохранить</button>
+                    <a href="{% url 'compinv:role_list' %}" class="btn btn-secondary ms-2">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

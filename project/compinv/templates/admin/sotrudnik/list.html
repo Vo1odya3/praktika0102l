@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{{ title }}</h2>
+    <a href="{% url 'compinv:sotrudnik_create' %}" class="btn btn-primary">Добавить</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark"><tr><th>ID</th><th>ФИО</th><th>Должность</th><th>Подразделение</th><th>Роль</th><th class="text-end">Действия</th></tr></thead>
+                <tbody>
+                    {% for s in sotrudniki %}
+                    <tr><td>{{ s.id }}</td><td>{{ s.full_name }}</td><td>{{ s.job_title|default:"—" }}</td><td>{{ s.subdivision.name|default:"—" }}</td><td><span class="badge bg-info text-dark">{{ s.role.name }}</span></td><td class="text-end"><a href="{% url 'compinv:sotrudnik_edit' s.pk %}" class="btn btn-sm btn-warning me-1">Редактировать</a><a href="{% url 'compinv:sotrudnik_delete' s.pk %}" class="btn btn-sm btn-danger">Удалить</a></td></tr>
+                    {% empty %}<tr><td colspan="6" class="text-center py-3 text-muted">Нет записей</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<a href="{% url 'compinv:admin_dashboard' %}" class="btn btn-secondary mt-3">← Назад в панель</a>
+{% endblock %}

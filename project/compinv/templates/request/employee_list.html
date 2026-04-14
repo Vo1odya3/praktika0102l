@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Мои заявки{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><h2>Мои заявки</h2><a href="{% url 'compinv:request_create' %}" class="btn btn-primary">Новая заявка</a></div>
+<div class="card shadow-sm"><div class="card-body p-0"><table class="table table-hover mb-0">
+    <thead class="table-dark"><tr><th>№</th><th>Дата</th><th>Описание</th><th>Статус</th><th>Комментарий менеджера</th></tr></thead>
+    <tbody>
+        {% for req in requests %}
+        <tr>
+            <td>#{{ req.id }}</td><td>{{ req.created_at|date:"d.m.Y H:i" }}</td><td>{{ req.description|truncatechars:50 }}</td>
+            <td>{% if req.status == 'new' %}<span class="badge bg-info">Новый</span>{% elif req.status == 'approved' %}<span class="badge bg-success">Принят</span>{% elif req.status == 'rejected' %}<span class="badge bg-danger">Отклонен</span>{% else %}<span class="badge bg-primary">Выполнен</span>{% endif %}</td>
+            <td>{{ req.manager_comment|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center py-3 text-muted">У вас пока нет заявок</td></tr>
+        {% endfor %}
+    </tbody>
+</table></div></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Удаление техники{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-5">
+    <div class="card border-danger shadow"><div class="card-header bg-danger text-white">Подтверждение удаления</div><div class="card-body">
+        <p>Удалить технику <strong>{{ tehnika.inventory_number }} - {{ tehnika.model_name }}</strong>?</p>
+        <p class="text-danger fw-bold">Это действие нельзя отменить!</p>
+        <form method="POST">{% csrf_token %}<div class="d-grid gap-2"><button type="submit" class="btn btn-danger">Да, удалить</button><a href="{% url 'compinv:tehnika_detail' tehnika.pk %}" class="btn btn-secondary">Отмена</a></div></form>
+    </div></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header">{{ title }}</div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Инвентарный номер *</label>
+                            {{ form.inventory_number }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Серийный номер</label>
+                            {{ form.serial_number }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Тип *</label>
+                            {{ form.type }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Производитель *</label>
+                            {{ form.manufacturer }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Модель *</label>
+                            {{ form.model_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Статус *</label>
+                            {{ form.status }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Кабинет</label>
+                            {{ form.cabinet }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Комплект</label>
+                            {{ form.complekt }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Сотрудник</label>
+                            {{ form.sotrudnik }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Причина списания</label>
+                        {{ form.write_off_reason }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Дата списания</label>
+                        {{ form.write_off_date }}
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-success">Сохранить</button>
+                        <a href="{% url 'compinv:tehnika_list' %}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card shadow"><div class="card-header">{{ title }}</div><div class="card-body">
+    <form method="POST">{% csrf_token %}
+        <div class="mb-3"><label class="form-label">Описание потребности *</label><textarea name="description" class="form-control" rows="4" required placeholder="Опишите, какая техника нужна и зачем..."></textarea></div>
+
+        <h5 class="mt-4 mb-3">Выбрать из доступной техники (В резерве)</h5>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm table-hover">
+                <thead><tr><th>Выбрать</th><th>Инв. номер</th><th>Тип</th><th>Модель</th></tr></thead>
+                <tbody>
+                    {% for tk in available_tehnika %}
+                    <tr><td><input type="checkbox" name="tehnika_items" value="{{ tk.id }}" class="form-check-input"></td><td>{{ tk.inventory_number }}</td><td>{{ tk.type.name }}</td><td>{{ tk.model_name }}</td></tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted">Нет доступной техники в резерве</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="mb-3"><label class="form-label">Или опишите текстом (каждый предмет с новой строки)</label><textarea name="custom_item" class="form-control" rows="3" placeholder="Монитор Dell 24&#10;Клавиатура Logitech..."></textarea></div>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <button type="submit" class="btn btn-success">Отправить заявку</button>
+            <a href="{% url 'compinv:request_list_employee' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ tehnika.inventory_number }}{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fs-5">{{ tehnika.inventory_number }} <span class="badge bg-primary ms-2">{{ tehnika.status.name }}</span></span>
+        {% if can_edit %}
+            <div>
+                <a href="{% url 'compinv:tehnika_edit' tehnika.pk %}" class="btn btn-sm btn-warning me-1">Редактировать</a>
+                <a href="{% url 'compinv:tehnika_delete' tehnika.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+            </div>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6 mb-3"><strong>Тип:</strong> {{ tehnika.type.name }}</div>
+            <div class="col-md-6 mb-3"><strong>Производитель:</strong> {{ tehnika.manufacturer.name }}</div>
+            <div class="col-md-6 mb-3"><strong>Модель:</strong> {{ tehnika.model_name }}</div>
+            <div class="col-md-6 mb-3"><strong>Серийный номер:</strong> {{ tehnika.serial_number|default:"—" }}</div>
+            <div class="col-md-6 mb-3"><strong>Кабинет:</strong> {{ tehnika.cabinet.name|default:"—" }}</div>
+            <div class="col-md-6 mb-3"><strong>Комплект:</strong> {{ tehnika.complekt.name|default:"—" }}</div>
+            <div class="col-md-6 mb-3"><strong>Сотрудник:</strong> {{ tehnika.sotrudnik.full_name|default:"—" }}</div>
+            <div class="col-md-6 mb-3"><strong>Дата добавления:</strong> {{ tehnika.created_at|date:"d.m.Y" }}</div>
+        </div>
+        {% if tehnika.write_off_reason %}
+        <hr>
+        <div class="alert alert-warning">
+            <strong>Причина списания:</strong> {{ tehnika.write_off_reason }}<br>
+            <strong>Дата:</strong> {{ tehnika.write_off_date|date:"d.m.Y"|default:"—" }}
+        </div>
+        {% endif %}
+        <a href="{% url 'compinv:tehnika_list' %}" class="btn btn-secondary mt-3">← Назад к списку</a>
+    </div>
+</div>
+{% endblock %}

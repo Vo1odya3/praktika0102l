@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header">{{ title }}</div>
+            <div class="card-body">
+                <form method="POST">{% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label">ФИО *</label><input type="text" name="full_name" class="form-control" value="{{ sotrudnik.full_name|default:'' }}" required></div>
+                        <div class="col-md-6 mb-3"><label class="form-label">Должность</label><input type="text" name="job_title" class="form-control" value="{{ sotrudnik.job_title|default:'' }}"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3"><label class="form-label">Подразделение</label><select name="subdivision" class="form-select"><option value="">Не выбрано</option>{% for sub in subdivisions %}<option value="{{ sub.id }}" {% if sotrudnik.subdivision_id == sub.id %}selected{% endif %}>{{ sub.name }}</option>{% endfor %}</select></div>
+                        <div class="col-md-4 mb-3"><label class="form-label">Роль *</label><select name="role" class="form-select" required>{% for r in roles %}<option value="{{ r.id }}" {% if sotrudnik.role_id == r.id %}selected{% endif %}>{{ r.name }}</option>{% endfor %}</select></div>
+                        <div class="col-md-4 mb-3"><label class="form-label">Пользователь Django</label><select name="user" class="form-select"><option value="">Без привязки</option>{% for u in users %}<option value="{{ u.id }}" {% if sotrudnik.user_id == u.id %}selected{% endif %}>{{ u.username }} ({{ u.first_name }} {{ u.last_name }})</option>{% endfor %}</select></div>
+                    </div>
+                    <button type="submit" class="btn btn-success">💾 Сохранить</button>
+                    <a href="{% url 'compinv:sotrudnik_list' %}" class="btn btn-secondary ms-2">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
